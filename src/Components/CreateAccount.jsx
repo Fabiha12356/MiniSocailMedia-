@@ -1,8 +1,7 @@
 import React from 'react'
 import "./CreateAccount.css"
 import { useNavigate , useLocation } from 'react-router-dom'
-import Hello from './Hello'
-
+import { supabase } from '../SupabaseClient'
 
 
 
@@ -23,6 +22,99 @@ const SignupBtn = ()=>{
 }
 const location = useLocation()
 const {condition} = location.state || { condition : false}
+
+
+// FORMS:-
+
+const signupForm = async(e)=>{
+  e.preventDefault()
+  let userData = new FormData(e.target)
+  let userInfo = Object.fromEntries(userData)
+  console.log(userInfo)
+  e.target.reset()
+
+  if(Object.values(userInfo).some(input => !input.trim())){
+    return;
+  }
+
+// insert:-
+const { error } = await supabase
+  .from('Users-data')
+  .insert({ 
+    "name" : userInfo.username
+  })
+  if(error){
+    console.log(error)
+         Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Try Again",
+         });
+  }else{
+    console.log("done!")
+  }
+
+//AUTH:-
+
+const { data, error:AuthError } = await supabase.auth.signUp({
+  "email": userInfo.email,
+  "password": userInfo.password,
+})
+if(data){
+      Swal.fire({
+  title: "SignUp!",
+  icon: "success",
+  draggable: true
+});
+nav("./dashboard")
+}else{
+  console.log(error);
+       Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Try Again",
+         });
+}
+
+
+}
+
+
+const loginForm = async(e)=>{
+  e.preventDefault()
+  let userData = new FormData(e.target)
+  let userInfo = Object.fromEntries(userData)
+  console.log(userInfo)
+  e.target.reset()
+
+   if(Object.values(userInfo).some(input => !input.trim())){
+    return;
+  }
+
+//insert:-
+const { data, error } = await supabase.auth.signInWithPassword({
+   "email": userInfo.email,
+  "password": userInfo.password,
+})
+if(data){
+  console.log(data)
+      Swal.fire({
+  title: "loGIn!",
+  icon: "success",
+  draggable: true
+});
+nav("./dashboard")
+}else{
+  console.log(error)
+       Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Try Again",
+         });
+}
+
+}
+
 
 
   return (
@@ -100,21 +192,24 @@ const {condition} = location.state || { condition : false}
           <p>Join our community today!</p>
         </div>
 
-        <form className="auth-form">
+        <form className="auth-form" onSubmit={signupForm}>
 
           <input
             type="text"
             placeholder="Full Name"
+            name='username'
           />
 
           <input
             type="email"
             placeholder="Email Address"
+            name='email'
           />
 
           <input
             type="password"
             placeholder="Password"
+            name='password'
           />
 
 
@@ -211,17 +306,19 @@ const {condition} = location.state || { condition : false}
           <p>Join our community today!</p>
         </div>
 
-        <form className="auth-form">
+        <form className="auth-form" onSubmit={loginForm}>
 
 
           <input
             type="email"
             placeholder="Email Address"
+            name='email'
           />
 
           <input
             type="password"
             placeholder="Password"
+            name='password'
           />
 
 
