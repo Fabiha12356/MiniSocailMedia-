@@ -1,10 +1,32 @@
 import React from 'react'
 import "./CreateAccount.css"
+import { useNavigate , useLocation } from 'react-router-dom'
+import Hello from './Hello'
+
 
 
 
 const CreateAccount = () => {
+ const nav = useNavigate()
+
+const loginBtn = ()=>{
+    console.log("okk")
+   nav("/login",{
+     state : {condition : true}
+   })
+}
+const SignupBtn = ()=>{
+    console.log("okk")
+   nav("/",{
+     state : {condition : false}
+   })
+}
+const location = useLocation()
+const {condition} = location.state || { condition : false}
+
+
   return (
+     (condition === false) ? <>
       <div className="auth-container">
 
       {/* Left Side */}
@@ -109,12 +131,120 @@ const CreateAccount = () => {
           <span></span>
         </div>
 
-        <button className="google-btn" type="button">
+        <button className="google-btn" type="button" onClick={loginBtn}>
           <i className="fa-brands fa-google"></i>
            Already have an account?  LoGIN!
         </button>
       </div>
     </div>
+     </> : <>
+      <div className="auth-container">
+
+      {/* Left Side */}
+      <div className="auth-left">
+        <div className="brand">
+          <i className="fa-solid fa-comments"></i>
+          <h2>Connectly</h2>
+        </div>
+
+        <div className="left-content">
+          <h1>
+            Share Your World
+            <br />
+            with <span>Friends</span>
+          </h1>
+
+          <p>
+            Connect, like, and discover amazing
+            moments together.
+          </p>
+
+          <div className="features">
+            <div>
+              <i className="fa-solid fa-users"></i>
+              <p>Build Your Network</p>
+            </div>
+
+            <div>
+              <i className="fa-solid fa-bolt"></i>
+              <p>Share Moments</p>
+            </div>
+
+            <div>
+              <i className="fa-solid fa-heart"></i>
+              <p>Stay Connected</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="social-card">
+          <div className="post-user">
+            <i className="fa-solid fa-circle-user"></i>
+            <div>
+              <h4>Dream Big ✨</h4>
+              <small>2h ago · Public</small>
+            </div>
+          </div>
+
+          <p>Good vibes only 💜</p>
+
+          <div className="post-image">
+            <img
+              src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700"
+              alt="Beautiful city"
+            />
+          </div>
+
+          <div className="post-actions">
+            <span>❤️ 2.4K</span>
+            <span>💬 320</span>
+            <span>↗ 120</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Side */}
+      <div className="auth-right">
+
+        <div className="form-heading">
+          <h1>Create Account</h1>
+          <p>Join our community today!</p>
+        </div>
+
+        <form className="auth-form">
+
+
+          <input
+            type="email"
+            placeholder="Email Address"
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+          />
+
+
+          <button type="submit" className="signup-btn">
+            <i className="fa-solid fa-user-plus"></i>
+            LoGIN
+          </button>
+
+        </form>
+
+        <div className="or">
+          <span></span>
+          or
+          <span></span>
+        </div>
+
+        <button className="google-btn" type="button" onClick={SignupBtn} >
+          <i className="fa-brands fa-google"></i>
+           Create an Account?  SignUp!
+        </button>
+      </div>
+    </div>
+     </>
   )
 }
 
