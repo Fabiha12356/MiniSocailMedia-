@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 
-
+import { supabase } from '../SupabaseClient'
 import "./Post.css"
 
 
@@ -9,11 +9,14 @@ import "./Post.css"
 const Post = () => {
 
     let [image,setImage] = useState(null)
+    let [imagefile,setImageFile] = useState(null)
 
 const imageUpload = (e)=>{
-    console.log(e.target.files[0])
     console.log("okk")
+
       const file = e.target.files[0];
+      setImageFile(file)
+
 
   setImage(URL.createObjectURL(file));
 
@@ -24,8 +27,29 @@ const textArea =(e)=>{
 console.log(e.target.value)
 }
 
-const submitPost = ()=>{
-    console.log("submit")
+const submitPost = async ()=>{
+    console.log("posted!")
+    
+      if (!imagefile) {
+    console.log("Please select an image first");
+    return;
+  }
+
+
+const { data, error } = await supabase
+  .storage
+  .from('images')
+  .upload(`public/${Date.now()}-${imagefile.name}`, imagefile, {
+    cacheControl: '3600',
+    upsert: false
+  })
+
+if(data){
+    console.log(data)
+}else{
+    console.log(error)
+}
+
 }
 
 
