@@ -6,6 +6,7 @@ import { BrowserRouter } from 'react-router-dom'
 import CreateAccount from './Components/CreateAccount'
 import { Route,Routes } from 'react-router-dom'
 import Dashboard from './Components/Dashboard'
+import Post from './Components/Post'
 
 export const App = () => {
   return (
@@ -14,6 +15,7 @@ export const App = () => {
   <Route path='/' element={  <CreateAccount/>}/>
   <Route path='/login' element={  <CreateAccount/>}/>
   <Route path='/dashboard' element={  <Dashboard/>}/>
+  <Route path='/post' element={  <Post/>}/>
  </Routes>
 
 

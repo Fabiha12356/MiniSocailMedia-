@@ -1,0 +1,233 @@
+
+.create-post-page {
+  min-height: 100vh;
+  align-items: start;
+}
+
+/* RIGHT SECTION */
+
+.create-post-section {
+  background: white;
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 8px 30px #5141a110;
+  min-width: 0;
+}
+
+.create-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #eeeafa;
+  margin-bottom: 28px;
+}
+
+.heading-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9855f5, #5938e8);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 25px;
+}
+
+.create-heading h1 {
+  font-size: 28px;
+  color: #29244f;
+}
+
+.create-heading p {
+  color: #88819f;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* UPLOAD BOX */
+
+.upload-box {
+  min-height: 280px;
+  border: 2px dashed #bba7f7;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #faf8ff, #f0ebff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  padding: 25px;
+}
+
+.upload-box img {
+  width: 100%;
+  max-height: auto;
+  object-fit: contain;
+  border-radius: 15px;
+}
+
+
+.upload-box:hover {
+  border-color: #7950e9;
+  background: #f2edff;
+}
+
+.upload-content i {
+  font-size: 55px;
+  color: #8055e9;
+  margin-bottom: 20px;
+}
+
+.upload-content h2 {
+  font-size: 20px;
+  color: #29244f;
+  margin-bottom: 10px;
+}
+
+.upload-content p {
+  color: #77718d;
+  font-size: 14px;
+}
+
+.upload-content small {
+  display: block;
+  color: #aaa2bf;
+  margin-top: 10px;
+}
+
+.upload-box input {
+  display: none;
+}
+
+/* DESCRIPTION */
+
+.description-area {
+  margin-top: 30px;
+}
+
+.description-area label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #29244f;
+  margin-bottom: 15px;
+}
+
+.description-area label i {
+  color: #8055e9;
+  font-size: 21px;
+}
+
+.description-area textarea {
+  width: 100%;
+  height: 170px;
+  resize: vertical;
+  border: 1.5px solid #dedaff;
+  border-radius: 15px;
+  padding: 20px;
+  outline: none;
+  font-size: 14px;
+  color: #29244f;
+  background: #fdfcff;
+  transition: 0.3s;
+}
+
+.description-area textarea:focus {
+  border-color: #8055e9;
+  box-shadow: 0 0 0 3px #8055e918;
+}
+
+.description-area textarea::placeholder {
+  color: #aaa3bd;
+}
+
+.description-hint {
+  font-size: 12px;
+  color: #9991af;
+  margin-top: 10px;
+}
+
+/* BUTTONS */
+
+.post-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  border-top: 1px solid #eeeafa;
+  padding-top: 25px;
+  margin-top: 30px;
+}
+
+.post-buttons button {
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cancel-post {
+  border: 1px solid #dedaff;
+  background: #f5f1ff;
+  color: #7950e9;
+}
+
+.cancel-post:hover {
+  background: #e9e1ff;
+}
+
+.publish-post {
+  border: none;
+  background: linear-gradient(100deg, #9855f5, #5938e8);
+  color: white;
+  box-shadow: 0 5px 15px #7950e933;
+}
+
+.publish-post:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #7950e955;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .create-post-section {
+    padding: 25px;
+  }
+
+  .upload-box {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 650px) {
+  .create-post-section {
+    padding: 20px;
+  }
+
+  .create-heading h1 {
+    font-size: 23px;
+  }
+
+  .heading-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .upload-box {
+    min-height: 220px;
+  }
+
+  .post-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .post-buttons button {
+    width: 100%;
+  }
+}

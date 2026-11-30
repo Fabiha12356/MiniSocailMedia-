@@ -1,8 +1,17 @@
 import React from 'react'
-
+import { useNavigate } from 'react-router-dom'
 import "./Dashboard.css"
 
 const Dashboard = () => {
+
+const nav = useNavigate()
+
+const createPost = ()=>{
+    console.log("click")
+    nav("/post")
+}
+
+
   return (
  <div className="dashboard">
 
@@ -67,7 +76,7 @@ const Dashboard = () => {
             <p>Share your moments with the world.</p>
           </div>
 
-          <button className="create-btn">
+          <button className="create-btn" onClick={createPost}>
             <i className="fa-solid fa-plus"></i>
             Create Post
           </button>
