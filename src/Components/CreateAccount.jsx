@@ -37,22 +37,6 @@ const signupForm = async(e)=>{
     return;
   }
 
-// insert:-
-const { error } = await supabase
-  .from('Users-data')
-  .insert({ 
-    "name" : userInfo.username
-  })
-  if(error){
-    console.log(error)
-         Swal.fire({
-  icon: "error",
-  title: "Oops...",
-  text: "Try Again",
-         });
-  }else{
-    console.log("done!")
-  }
 
 //AUTH:-
 
@@ -66,7 +50,7 @@ if(data){
   icon: "success",
   draggable: true
 });
-nav("./dashboard")
+console.log(data.user.id)
 }else{
   console.log(error);
        Swal.fire({
@@ -75,6 +59,26 @@ nav("./dashboard")
   text: "Try Again",
          });
 }
+
+// insert:-
+const { error } = await supabase
+  .from('Users-data')
+  .insert({ 
+    "name" : userInfo.username,
+    "user_id" : data.user.id
+  })
+  if(error){
+    console.log(error)
+         Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Try Again",
+         });
+  }else{
+    console.log("done!")
+    console.log(data.user.id)
+    nav("/post")
+  }
 
 
 }

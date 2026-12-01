@@ -1,5 +1,6 @@
-import React from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { data, useNavigate } from 'react-router-dom'
+import { supabase } from '../SupabaseClient'
 import "./Dashboard.css"
 
 const Dashboard = () => {
@@ -10,7 +11,29 @@ const createPost = ()=>{
     console.log("click")
     nav("/post")
 }
+ useEffect(()=>{
 
+    async function getpost(params) {
+          const{data : {user}} = await supabase.auth.getUser()
+          console.log(user.id)
+        const { data, error } = await supabase
+  .from('Users-data')
+  .select('*')
+  .eq('user_id', user.id);
+   console.log(data)
+    console.log(error)
+
+    const { data: posts } = await supabase
+  .from('Receipe')
+  .select('*')
+  .eq('users-id', user.id);
+ console.log(posts)
+
+    }
+   getpost()
+
+
+ })
 
   return (
  <div className="dashboard">

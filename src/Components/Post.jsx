@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import { supabase } from '../SupabaseClient'
 import "./Post.css"
@@ -8,8 +9,11 @@ import "./Post.css"
 
 const Post = () => {
 
+    const nav = useNavigate("")
+
     let [image,setImage] = useState(null)
     let [imagefile,setImageFile] = useState(null)
+    let [text,setText] = useState("")
 
 const imageUpload = (e)=>{
     console.log("okk")
@@ -25,17 +29,24 @@ const imageUpload = (e)=>{
 
 const textArea =(e)=>{
 console.log(e.target.value)
+setText(e.target.value)
 }
 
 const submitPost = async ()=>{
-    console.log("posted!")
-    
+  try{
+      console.log("posted!")
+      console.log("Selected file:", imagefile);
+
       if (!imagefile) {
     console.log("Please select an image first");
     return;
   }
+      if (!text) {
+    console.log("Please select an image first");
+    return;
+  }
 
-
+//STORAGE:-
 const { data, error } = await supabase
   .storage
   .from('images')
@@ -43,12 +54,37 @@ const { data, error } = await supabase
     cacheControl: '3600',
     upsert: false
   })
+  console.log(data.path)
 
-if(data){
-    console.log(data)
-}else{
-    console.log(error)
-}
+  //DesCripTioN:-
+  const { data: { user } } = await supabase.auth.getUser();
+    const { error:InsertError } = await supabase
+  .from('Receipe')
+  .insert({
+     "description" : text,
+     "image_path" : data.path,
+     "users-id" : user.id
+    })
+    
+    if(InsertError){
+console.log(InsertError)
+    }else{
+              Swal.fire({
+  title: "Posted!",
+  icon: "success",
+  draggable: true
+});
+ nav("/dashboard")
+console.log(user.id)
+   
+    }
+
+
+  }catch(error){
+  console.log(error)
+  }
+
+
 
 }
 
