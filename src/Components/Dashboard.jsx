@@ -8,6 +8,7 @@ const Dashboard = () => {
     let [post,setPost] = useState([])
     let [username,setUsername] = useState([])
     let [useremail,setUseremail] = useState([])
+    let [profile , setProfile] = useState(null)
 const nav = useNavigate()
 
 const createPost = ()=>{
@@ -41,6 +42,13 @@ setPost(data || [] )
 
  })
 
+
+ const editProfile = (e)=>{
+   let file = e.target.files[0]
+   console.log(file)
+   setProfile(URL.createObjectURL(file))
+ }
+
   return (
 
 
@@ -49,8 +57,6 @@ post && post.length > 0 ? <>
 
       {/* Profile Section */}
 
-
-     
 <div className="profile-section" >
 
         <div className="profile-cover">
@@ -58,23 +64,26 @@ post && post.length > 0 ? <>
         </div>
 
         <div className="profile-info">
-
           <div className="profile-img">
-            <i className="fa-solid fa-user"></i>
+            <img src={profile} alt="img" />
           </div>
 
           <h1>{username?.name}</h1>
           <h4 className="username">{useremail?.user_metadata?.email}</h4>
 
-          <p className="bio">
-            Creating memories and sharing moments ✨
-          </p>
-
-          <button className="edit-btn">
-            <i className="fa-solid fa-pen"></i>
+        
+         <label htmlFor="profile-picture" className='edit-btn'>
+             <i className="fa-solid fa-pen"></i>
             Edit Profile
-          </button>
+          </label>
 
+          <input
+           type="file"
+           id='profile-picture'
+           accept='image/*'
+           hidden
+           onChange={editProfile}
+           />
           <div className="profile-stats">
             <div>
               <h3>12</h3>
@@ -99,6 +108,8 @@ post && post.length > 0 ? <>
 
         </div>
       </div>
+
+
       {/* Posts Section */}
 
       <div className="posts-section">
@@ -165,7 +176,7 @@ post && post.length > 0 ? <>
         <div className="profile-info">
 
           <div className="profile-img">
-            <i className="fa-solid fa-user"></i>
+             <img src={profile} alt="img" />
           </div>
 
           <h1>{username?.name}</h1>
@@ -175,10 +186,19 @@ post && post.length > 0 ? <>
             Creating memories and sharing moments ✨
           </p>
 
-          <button className="edit-btn">
-            <i className="fa-solid fa-pen"></i>
+
+          <label htmlFor="profile-picture" className='edit-btn'>
+             <i className="fa-solid fa-pen"></i>
             Edit Profile
-          </button>
+          </label>
+
+          <input
+           type="file"
+           id='profile-picture'
+           accept='image/*'
+           hidden
+           onChange={editProfile}
+           />
 
           <div className="profile-stats">
             <div>

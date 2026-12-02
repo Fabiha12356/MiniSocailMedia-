@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -14,6 +14,26 @@ const Post = () => {
     let [image,setImage] = useState(null)
     let [imagefile,setImageFile] = useState(null)
     let [text,setText] = useState("")
+      let [username,setUsername] = useState([])
+        let [useremail,setUseremail] = useState([])
+
+useEffect(()=>{
+     async function getdata(params) {
+          const{data : {user}} = await supabase.auth.getUser()
+                  setUseremail(user)
+        
+        //Username Get:-
+        const { data :signdata, error } = await supabase
+  .from('Users-data')
+  .select('*')
+  .eq('user_id', user.id)
+   .single();
+    setUsername(signdata)
+     }
+     getdata()
+ 
+})
+
 
 const imageUpload = (e)=>{
     console.log("okk")
@@ -25,7 +45,6 @@ const imageUpload = (e)=>{
   setImage(URL.createObjectURL(file));
 
 }
-
 
 const textArea =(e)=>{
 console.log(e.target.value)
@@ -106,12 +125,9 @@ console.log(user.id)
             <i className="fa-solid fa-user"></i>
           </div>
 
-          <h2>Fabiha Sohail</h2>
-          <p className="username">@fabiha</p>
+          <h2>{username?.name}</h2>
+          <p className="username">{useremail?.user_metadata?.email}</p>
 
-          <p className="bio">
-            Creating memories and sharing moments ✨
-          </p>
 
           <button className="edit-btn">
             <i className="fa-solid fa-pen"></i>
