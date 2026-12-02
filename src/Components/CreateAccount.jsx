@@ -77,7 +77,7 @@ const { error } = await supabase
   }else{
     console.log("done!")
     console.log(data.user.id)
-    nav("/post")
+    nav("/dashboard")
   }
 
 
