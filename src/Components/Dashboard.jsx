@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react'
+import React, { useEffect,useState } from 'react'
 import { data, useNavigate } from 'react-router-dom'
 import { supabase } from '../SupabaseClient'
 import "./Dashboard.css"
 
 const Dashboard = () => {
 
+    let [post,setPost] = useState([])
 const nav = useNavigate()
 
 const createPost = ()=>{
@@ -16,19 +17,19 @@ const createPost = ()=>{
     async function getpost(params) {
           const{data : {user}} = await supabase.auth.getUser()
           console.log(user.id)
-        const { data, error } = await supabase
+        const { data :signdata, error } = await supabase
   .from('Users-data')
   .select('*')
   .eq('user_id', user.id);
-   console.log(data)
+   console.log(signdata)
     console.log(error)
 
-    const { data: posts } = await supabase
+    const { data  } = await supabase
   .from('Receipe')
   .select('*')
   .eq('users-id', user.id);
- console.log(posts)
 
+setPost(data || [] )
     }
    getpost()
 
@@ -108,14 +109,23 @@ const createPost = ()=>{
         <div className="posts-grid">
 
           {/* Sample Post 1 */}
-          <div className="user-post">
+         
+
+          {post.map((item) => {
+  const { data } = supabase
+    .storage
+    .from('images')
+    .getPublicUrl(item.image_path);
+
+  return (
+    <div className="user-post" key={item.id}>
             <img
-              src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600"
+              src={data.publicUrl}
               alt="Nature"
             />
 
             <div className="post-details">
-              <p>Beautiful moments 🌸</p>
+              <p>{item.description}🌸</p>
 
               <div>
                 <span>❤️ 120</span>
@@ -123,40 +133,10 @@ const createPost = ()=>{
               </div>
             </div>
           </div>
+  );
+})}
 
-          {/* Sample Post 2 */}
-          <div className="user-post">
-            <img
-              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"
-              alt="Nature view"
-            />
-
-            <div className="post-details">
-              <p>Life is beautiful ✨</p>
-
-              <div>
-                <span>❤️ 85</span>
-                <span>💬 12</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Sample Post 3 */}
-          <div className="user-post">
-            <img
-              src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600"
-              alt="Mountain"
-            />
-
-            <div className="post-details">
-              <p>Peaceful places 💜</p>
-
-              <div>
-                <span>❤️ 200</span>
-                <span>💬 45</span>
-              </div>
-            </div>
-          </div>
+          
 
         </div>
       </div>
