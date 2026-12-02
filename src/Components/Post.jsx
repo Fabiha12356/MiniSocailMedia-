@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useProfile } from '../ProfileContext'
 
 import { supabase } from '../SupabaseClient'
 import "./Post.css"
@@ -10,7 +11,7 @@ import "./Post.css"
 const Post = () => {
 
     const nav = useNavigate("")
-
+   const {profilePic,updateProfilePic}=useProfile()
     let [image,setImage] = useState(null)
     let [imagefile,setImageFile] = useState(null)
     let [text,setText] = useState("")
@@ -107,6 +108,12 @@ console.log(user.id)
 
 }
 
+ const editProfile = (e)=>{
+   let file = e.target.files[0]
+   console.log(file)
+   updateProfilePic(URL.createObjectURL(file))
+ }
+
 
   return (
       <div className="dashboard create-post-page">
@@ -122,17 +129,25 @@ console.log(user.id)
         <div className="profile-info">
 
           <div className="profile-img">
-            <i className="fa-solid fa-user"></i>
+           <img src={profilePic} alt="img" />
           </div>
 
           <h2>{username?.name}</h2>
           <p className="username">{useremail?.user_metadata?.email}</p>
 
 
-          <button className="edit-btn">
-            <i className="fa-solid fa-pen"></i>
+       
+           <label htmlFor="profile-picture" className='edit-btn'>
             Edit Profile
-          </button>
+          </label>
+
+          <input
+           type="file"
+           id='profile-picture'
+           accept='image/*'
+           hidden
+           onChange={editProfile}
+           />
 
           <div className="profile-stats">
             <div>

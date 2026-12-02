@@ -2,9 +2,11 @@ import React, { useEffect,useState } from 'react'
 import { data, useNavigate } from 'react-router-dom'
 import { supabase } from '../SupabaseClient'
 import "./Dashboard.css"
+import { useProfile } from '../ProfileContext'
+
 
 const Dashboard = () => {
-
+  const {profilePic,updateProfilePic} = useProfile()
     let [post,setPost] = useState([])
     let [username,setUsername] = useState([])
     let [useremail,setUseremail] = useState([])
@@ -46,7 +48,11 @@ setPost(data || [] )
  const editProfile = (e)=>{
    let file = e.target.files[0]
    console.log(file)
-   setProfile(URL.createObjectURL(file))
+
+  console.log("Dashboard file:", file);
+
+  if (!file) return;
+   updateProfilePic(URL.createObjectURL(file))
  }
 
   return (
@@ -65,7 +71,7 @@ post && post.length > 0 ? <>
 
         <div className="profile-info">
           <div className="profile-img">
-            <img src={profile} alt="img" />
+            <img src={profilePic} alt="img" />
           </div>
 
           <h1>{username?.name}</h1>
@@ -73,7 +79,6 @@ post && post.length > 0 ? <>
 
         
          <label htmlFor="profile-picture" className='edit-btn'>
-             <i className="fa-solid fa-pen"></i>
             Edit Profile
           </label>
 
@@ -176,7 +181,7 @@ post && post.length > 0 ? <>
         <div className="profile-info">
 
           <div className="profile-img">
-             <img src={profile} alt="img" />
+             <img src={profilePic} alt="img" />
           </div>
 
           <h1>{username?.name}</h1>
