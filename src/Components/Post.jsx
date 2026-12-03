@@ -111,7 +111,7 @@ console.log(user.id)
  const editProfile = (e)=>{
    let file = e.target.files[0]
    console.log(file)
-   updateProfilePic(URL.createObjectURL(file))
+   updateProfilePic(file)
  }
 
 

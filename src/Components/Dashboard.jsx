@@ -10,7 +10,8 @@ const Dashboard = () => {
     let [post,setPost] = useState([])
     let [username,setUsername] = useState([])
     let [useremail,setUseremail] = useState([])
-    let [profile , setProfile] = useState(null)
+
+    
 const nav = useNavigate()
 
 const createPost = ()=>{
@@ -47,12 +48,9 @@ setPost(data || [] )
 
  const editProfile = (e)=>{
    let file = e.target.files[0]
-   console.log(file)
-
-  console.log("Dashboard file:", file);
 
   if (!file) return;
-   updateProfilePic(URL.createObjectURL(file))
+   updateProfilePic(file)
  }
 
   return (

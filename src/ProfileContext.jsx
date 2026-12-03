@@ -6,9 +6,8 @@ export const ProfileProvider = ({ children }) => {
   const [profilePic, setProfilePic] = useState(null);
 
   const updateProfilePic = (file) => {
-    console.log("Context received:", file);
-    if (!file) return;
 
+if(!file) return
     const url = URL.createObjectURL(file);
     setProfilePic(url);
   };
